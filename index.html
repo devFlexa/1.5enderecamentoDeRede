@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 1.5: Endereçamento e Sub-redes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Smooth scrolling for anchor links */
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .correct-answer { background-color: #dcfce7; border-color: #22c55e; color: #166534; }
+        .wrong-answer { background-color: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        .ip-box { font-family: 'Courier New', Courier, monospace; letter-spacing: 1px; }
+        .math-font { font-family: 'Georgia', serif; font-style: italic; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-emerald-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-network-wired text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight">Redes de Computadores</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row gap-8">
+        
+        <!-- Sidebar / Table of Contents -->
+        <aside class="md:w-1/4 flex-shrink-0 relative hidden md:block">
+            <div class="sticky top-24 bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                <h3 class="font-bold text-lg mb-4 text-emerald-800 border-b pb-2">Índice da Aula</h3>
+                <ul class="space-y-3 text-sm font-medium text-gray-600">
+                    <li><a href="#intro" class="hover:text-emerald-600 transition-colors"><i class="fas fa-play-circle mr-2 w-4"></i>1.5 Introdução</a></li>
+                    <li><a href="#ip" class="hover:text-emerald-600 transition-colors"><i class="fas fa-laptop-house mr-2 w-4"></i>1.5.1 Endereço IP</a></li>
+                    <li><a href="#classes" class="hover:text-emerald-600 transition-colors"><i class="fas fa-layer-group mr-2 w-4"></i>Classes de IP</a></li>
+                    <li><a href="#mascaras" class="hover:text-emerald-600 transition-colors"><i class="fas fa-mask mr-2 w-4"></i>1.5.2 Máscaras</a></li>
+                    <li><a href="#calculo" class="hover:text-emerald-600 transition-colors"><i class="fas fa-calculator mr-2 w-4"></i>Cálculo de Sub-redes</a></li>
+                    <li><a href="#exercicios" class="hover:text-emerald-600 transition-colors"><i class="fas fa-tasks mr-2 w-4"></i>Exercícios</a></li>
+                    <li><a href="#desafio" class="hover:text-emerald-600 transition-colors"><i class="fas fa-trophy mr-2 w-4"></i>Desafio Prático</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="md:w-3/4 space-y-12">
+            
+            <!-- Header section -->
+            <header id="intro" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 fade-in">
+                <h1 class="text-4xl font-extrabold text-gray-900 mb-4 text-transparent bg-clip-text bg-gradient-to-r from-emerald-800 to-teal-500">1.5 Endereçamento de Rede</h1>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    Imagine tentar entregar uma carta sem saber a cidade, a rua ou o número da casa. Impossível, certo? Nas redes, o <strong>Endereço IP</strong> é esse localizador universal. E para organizar esses endereços em "bairros" e "ruas" gerenciáveis, utilizamos as poderosas <strong>Máscaras de Sub-rede</strong>.
+                </p>
+            </header>
+
+            <!-- 1.5.1 IP -->
+            <section id="ip" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-teal-100 p-3 rounded-lg text-teal-700"><i class="fas fa-laptop-house text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">1.5.1 O Endereço IP (IPv4)</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <p class="mb-4 text-gray-700 text-justify">
+                        O IPv4 (Internet Protocol version 4) é um endereço numérico de <strong>32 bits</strong>. Para facilitar a leitura humana, nós o dividimos em 4 blocos de 8 bits (chamados de <em>octetos</em>) e os separamos por pontos. O valor de cada octeto varia de 0 a 255.
+                    </p>
+                    
+                    <div class="bg-gray-800 p-4 rounded-lg text-center text-white shadow-inner mb-6">
+                        <span class="text-sm text-gray-400 block mb-1">Exemplo de Endereço IPv4</span>
+                        <span class="ip-box text-2xl text-teal-400 font-bold tracking-widest">192.168.10.50</span>
+                    </div>
+
+                    <!-- Classes de IP -->
+                    <h3 id="classes" class="text-xl font-bold text-emerald-800 mb-4 mt-8 border-b pb-2"><i class="fas fa-layer-group mr-2"></i>As Classes de Endereço IP</h3>
+                    <p class="mb-4 text-gray-700 text-sm">Originalmente, a internet foi dividida em "Classes" para organizar o tamanho das redes, determinando de fábrica o que era "Rede" e o que era "Host" (dispositivo).</p>
+
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <!-- Classe A -->
+                        <div class="border border-emerald-200 bg-emerald-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-emerald-900 text-lg mb-2">Classe A</h4>
+                            <p class="text-xs text-gray-600 mb-2">Para redes <strong>gigantescas</strong>.</p>
+                            <ul class="text-sm text-gray-800 space-y-1">
+                                <li><strong>Início do IP:</strong> 1 a 126</li>
+                                <li><strong>Máscara Padrão:</strong> 255.0.0.0</li>
+                                <li><strong>Estrutura:</strong> <span class="text-red-600 font-bold">R</span> . <span class="text-blue-600 font-bold">H . H . H</span></li>
+                                <li class="text-xs mt-2 italic text-emerald-700">Comporta ~16 milhões de hosts por rede.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Classe B -->
+                        <div class="border border-teal-200 bg-teal-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-teal-900 text-lg mb-2">Classe B</h4>
+                            <p class="text-xs text-gray-600 mb-2">Para redes <strong>médias/grandes</strong>.</p>
+                            <ul class="text-sm text-gray-800 space-y-1">
+                                <li><strong>Início do IP:</strong> 128 a 191</li>
+                                <li><strong>Máscara Padrão:</strong> 255.255.0.0</li>
+                                <li><strong>Estrutura:</strong> <span class="text-red-600 font-bold">R . R</span> . <span class="text-blue-600 font-bold">H . H</span></li>
+                                <li class="text-xs mt-2 italic text-teal-700">Comporta ~65 mil hosts por rede.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Classe C -->
+                        <div class="border border-cyan-200 bg-cyan-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-cyan-900 text-lg mb-2">Classe C</h4>
+                            <p class="text-xs text-gray-600 mb-2">Para redes <strong>pequenas</strong> (domésticas).</p>
+                            <ul class="text-sm text-gray-800 space-y-1">
+                                <li><strong>Início do IP:</strong> 192 a 223</li>
+                                <li><strong>Máscara Padrão:</strong> 255.255.255.0</li>
+                                <li><strong>Estrutura:</strong> <span class="text-red-600 font-bold">R . R . R</span> . <span class="text-blue-600 font-bold">H</span></li>
+                                <li class="text-xs mt-2 italic text-cyan-700">Comporta 254 hosts por rede.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-3 italic">* As Classes D (224 a 239) são reservadas para Multicast e a Classe E (240 a 255) para fins experimentais.</p>
+                </div>
+            </section>
+
+            <!-- 1.5.2 Máscaras de Sub-rede -->
+            <section id="mascaras" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-indigo-100 p-3 rounded-lg text-indigo-700"><i class="fas fa-mask text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">1.5.2 Máscaras e Notação CIDR</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <p class="mb-4 text-gray-700">
+                        O IP sozinho é "cego". É a Máscara de Sub-rede que avisa ao computador qual parte daquele IP é a <strong class="text-red-600">Rede</strong> e qual parte identifica o <strong class="text-blue-600">Host</strong> (máquina).
+                    </p>
+                    
+                    <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 mb-6 shadow-sm">
+                        <p class="text-indigo-900 text-sm">
+                            <strong>A Regra:</strong> Em binário, onde a máscara tem <strong>"1"</strong>, aquele pedaço é a REDE. Onde tem <strong>"0"</strong>, aquele pedaço é o HOST. Quando o octeto inteiro é formado por "1s", em decimal ele vira o famoso <strong>255</strong>.
+                        </p>
+                    </div>
+
+                    <h4 class="font-bold text-gray-800 mb-3"><i class="fas fa-slash text-indigo-500 mr-2"></i>O que é o "/24"? (Notação CIDR)</h4>
+                    <p class="text-sm text-gray-700 mb-4">
+                        Escrever "255.255.255.0" o tempo todo é cansativo. Por isso usamos o CIDR (Classless Inter-Domain Routing). O número após a barra representa <strong>quantos bits "1" (bits de rede)</strong> existem na máscara, contados da esquerda para a direita.
+                    </p>
+
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white border border-gray-200 text-sm text-left">
+                            <thead class="bg-gray-100 text-gray-700">
+                                <tr>
+                                    <th class="py-2 px-4 border-b">CIDR</th>
+                                    <th class="py-2 px-4 border-b">Máscara Decimal</th>
+                                    <th class="py-2 px-4 border-b">Máscara em Binário</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-600 font-mono text-xs">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-2 px-4 border-b text-indigo-600 font-bold">/8</td>
+                                    <td class="py-2 px-4 border-b">255.0.0.0</td>
+                                    <td class="py-2 px-4 border-b"><span class="text-red-500">11111111</span>.00000000.00000000.00000000</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-2 px-4 border-b text-indigo-600 font-bold">/16</td>
+                                    <td class="py-2 px-4 border-b">255.255.0.0</td>
+                                    <td class="py-2 px-4 border-b"><span class="text-red-500">11111111.11111111</span>.00000000.00000000</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-2 px-4 border-b text-indigo-600 font-bold">/24</td>
+                                    <td class="py-2 px-4 border-b">255.255.255.0</td>
+                                    <td class="py-2 px-4 border-b"><span class="text-red-500">11111111.11111111.11111111</span>.00000000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CÁLCULO DE SUB-REDES -->
+            <section id="calculo" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-orange-100 p-3 rounded-lg text-orange-700"><i class="fas fa-calculator text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">Cálculo de Sub-redes (Subnetting)</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <p class="mb-4 text-gray-700">
+                        E se uma rede inteira /24 (com 254 hosts) for muito grande para um departamento com apenas 50 computadores? Para evitar desperdício de IPs, nós dividimos a rede principal em <strong>sub-redes menores</strong>. Fazemos isso "pegando bits emprestados" da porção de host e passando para a porção de rede.
+                    </p>
+
+                    <div class="bg-gray-800 text-white rounded-xl p-6 shadow-lg">
+                        <h3 class="text-xl font-bold text-orange-400 mb-4 border-b border-gray-600 pb-2"><i class="fas fa-chalkboard-teacher mr-2"></i>A Fórmula de Ouro</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <p class="text-sm text-gray-300 mb-2">Para descobrir quantos computadores cabem na rede, conte os <strong>bits zero (0)</strong> que sobraram na máscara e use a fórmula:</p>
+                                <div class="bg-gray-900 p-4 rounded text-center my-3 border border-gray-700">
+                                    <span class="text-3xl font-bold text-cyan-300 math-font">2<sup class="text-xl">n</sup> - 2</span>
+                                </div>
+                                <p class="text-xs text-gray-400">Onde <span class="font-bold text-white">n</span> é a quantidade de zeros na máscara.</p>
+                            </div>
+                            
+                            <div class="bg-gray-700 p-4 rounded border-l-4 border-red-500">
+                                <strong class="block text-red-300 mb-1">Por que subtrair 2?</strong>
+                                <p class="text-xs text-gray-200">De todos os IPs de uma rede, o <strong>primeiro</strong> IP sempre identifica a Rede em si (Network ID) e o <strong>último</strong> IP é sempre usado para Broadcast (falar com todos ao mesmo tempo). Nenhum desses dois pode ser colocado em um computador!</p>
+                            </div>
+                        </div>
+
+                        <!-- Exemplo Prático -->
+                        <div class="mt-8 bg-gray-900 rounded-lg p-5 border border-gray-600">
+                            <h4 class="text-lg font-bold text-emerald-400 mb-3"><i class="fas fa-search mr-2"></i>Exemplo Passo a Passo: Rede /26</h4>
+                            <p class="text-sm text-gray-300 mb-3">Você recebeu a rede <code>192.168.1.0</code> com a máscara <strong>/26</strong>.</p>
+                            
+                            <ol class="list-decimal list-inside space-y-3 text-sm text-gray-300">
+                                <li>
+                                    <strong>Expanda o CIDR /26:</strong> São vinte e seis "1s".<br>
+                                    <span class="font-mono text-cyan-300 block ml-4 mt-1">11111111 . 11111111 . 11111111 . <span class="text-yellow-400">11</span><span class="text-white">000000</span></span>
+                                </li>
+                                <li>
+                                    <strong>Calcule a Máscara em Decimal:</strong> Os três primeiros dão 255. O último octeto <code>(11000000)</code> em binário equivale a <code>128 + 64 = 192</code>.<br>
+                                    <span class="font-mono text-emerald-300 block ml-4 mt-1 font-bold">Máscara: 255.255.255.192</span>
+                                </li>
+                                <li>
+                                    <strong>Quantos Hosts válidos?</strong> Conte os "0s". Temos <span class="text-white font-bold">6</span> zeros.<br>
+                                    <span class="block ml-4 mt-1">Cálculo: <span class="math-font text-orange-400 font-bold">2<sup class="text-xs">6</sup> - 2</span> &rarr; 64 - 2 = <span class="text-white font-bold">62 hosts válidos</span> por sub-rede.</span>
+                                </li>
+                                <li>
+                                    <strong>Os Saltos da Rede (Sub-redes criadas):</strong> Como blocos são de 64 em 64, as redes serão:
+                                    <ul class="list-disc list-inside ml-6 mt-1 space-y-1 text-gray-400">
+                                        <li>Sub-rede 1: <span class="text-white">192.168.1.0</span> a 192.168.1.63</li>
+                                        <li>Sub-rede 2: <span class="text-white">192.168.1.64</span> a 192.168.1.127</li>
+                                        <li>Sub-rede 3: <span class="text-white">192.168.1.128</span> a 192.168.1.191</li>
+                                        <li>Sub-rede 4: <span class="text-white">192.168.1.192</span> a 192.168.1.255</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Divider -->
+            <hr class="border-gray-300 border-2 border-dashed">
+
+            <!-- Exercícios de Fixação -->
+            <section id="exercicios" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-emerald-600 p-3 rounded-lg text-white"><i class="fas fa-tasks text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">Exercícios de Fixação</h2>
+                </div>
+                
+                <div class="space-y-6" id="quiz-container">
+                    
+                    <!-- Questão 1 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 quiz-question">
+                        <h4 class="font-bold text-lg text-gray-800 mb-4">1. Olhando para o IP <span class="ip-box">10.50.1.200</span>, sabendo sua classe padrão, ele pertence a qual Classe e qual sua máscara por padrão (default)?</h4>
+                        <div class="space-y-2">
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-emerald-50 transition-colors" onclick="checkAnswer(this, false)">A) Classe B, Máscara 255.255.0.0</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-emerald-50 transition-colors" onclick="checkAnswer(this, false)">B) Classe C, Máscara 255.255.255.0</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-emerald-50 transition-colors" onclick="checkAnswer(this, true, 'Correto! O primeiro octeto (10) está entre 1 e 126, o que o torna um endereço de Classe A. A máscara padrão para Classe A é 255.0.0.0 (ou /8).')">C) Classe A, Máscara 255.0.0.0</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-emerald-50 transition-colors" onclick="checkAnswer(this, false)">D) Classe D, Máscara 255.0.0.0</button>
+                        </div>
+                        <div class="mt-4 hidden p-3 rounded-lg text-sm feedback-div"></div>
+                    </div>
+
+                    <!-- Questão 2 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 quiz-question">
+                        <h4 class="font-bold text-lg text-gray-800 mb-4">2. Uma empresa possui uma máscara de sub-rede <span class="ip-box">/24</span>. Quantos <strong>HOSTS VÁLIDOS</strong> (computadores que podem receber IP) cabem nessa rede?</h4>
+                        <div class="space-y-2">
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-emerald-50 transition-colors" onclick="checkAnswer(this, false)">A) 256 hosts válidos.</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-emerald-50 transition-colors" onclick="checkAnswer(this, true, 'Perfeito! /24 significa que sobraram 8 bits para hosts. 2 elevado a 8 é 256. Subtraindo 2 (IP da Rede e IP de Broadcast), sobram 254 IPs úteis para as máquinas.')">B) 254 hosts válidos.</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-emerald-50 transition-colors" onclick="checkAnswer(this, false)">C) 128 hosts válidos.</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-emerald-50 transition-colors" onclick="checkAnswer(this, false)">D) 24 hosts válidos.</button>
+                        </div>
+                        <div class="mt-4 hidden p-3 rounded-lg text-sm feedback-div"></div>
+                    </div>
+
+                    <!-- Questão 3 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 quiz-question">
+                        <h4 class="font-bold text-lg text-gray-800 mb-4">3. Qual é o motivo matemático e técnico pelo qual sempre subtraímos "- 2" na fórmula de cálculo de hosts?</h4>
+                        <div class="space-y-2">
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-emerald-50 transition-colors" onclick="checkAnswer(this, false)">A) É uma margem de segurança caso haja conflito de IP no servidor DHCP.</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-emerald-50 transition-colors" onclick="checkAnswer(this, false)">B) Para reservar um IP para o Roteador e outro para o Switch.</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-emerald-50 transition-colors" onclick="checkAnswer(this, true, 'Excelente! O primeiro IP do bloco identifica a própria REDE (Network ID). O último IP do bloco é o BROADCAST (usado para gritar mensagens para todos na rede). Computadores não podem usar esses dois.')">C) Porque o primeiro IP do bloco é reservado para identificar a Rede, e o último IP é reservado para o Broadcast.</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-emerald-50 transition-colors" onclick="checkAnswer(this, false)">D) Apenas porque a linguagem de máquina não lê o número zero e o 255.</button>
+                        </div>
+                        <div class="mt-4 hidden p-3 rounded-lg text-sm feedback-div"></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Desafio Prático -->
+            <section id="desafio" class="scroll-mt-24 fade-in mb-12">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-gradient-to-r from-teal-500 to-cyan-600 p-3 rounded-lg text-white shadow-md"><i class="fas fa-network-wired text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">Desafio Prático: O Arquiteto de Rede</h2>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg border border-teal-200 overflow-hidden">
+                    <div class="bg-teal-50 p-6 border-b border-teal-100">
+                        <h3 class="font-bold text-xl text-teal-900 mb-3">Cenário: O Setor de RH</h3>
+                        <p class="text-gray-700 mb-4">
+                            Sua empresa lhe deu a rede principal <code>192.168.10.0/24</code>. O diretor pediu que você crie uma sub-rede exclusiva apenas para o novo departamento de Recursos Humanos. O RH terá <strong>25 computadores</strong>, mais uma impressora e o roteador da sala (total de 27 hosts necessários).
+                        </p>
+                        <p class="text-gray-700 font-bold mb-2">Sua missão mental:</p>
+                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-800 bg-white p-4 rounded border border-teal-200">
+                            <li>Você pode usar uma máscara <strong>/27</strong> para isso?</li>
+                            <li>Se sim, quantos hosts válidos a máscara /27 suporta? Vai faltar ou sobrar IP?</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="p-6 bg-white">
+                        <p class="text-sm text-gray-500 mb-3"><i class="fas fa-pencil-alt mr-2"></i>Faça a continha da máscara /27 (32 - 27 = zeros). Aplique a fórmula $2^n - 2$. Depois confira a resposta do sênior!</p>
+                        <button onclick="toggleSolution()" id="btn-solution" class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-6 rounded-lg transition-colors shadow-md">
+                            Ver Análise do Engenheiro <i class="fas fa-chevron-down ml-2"></i>
+                        </button>
+                        
+                        <div id="solution-panel" class="hidden mt-6 bg-emerald-50 p-5 rounded-lg border border-emerald-200 text-sm text-emerald-900 space-y-4">
+                            <h4 class="font-bold text-emerald-800 border-b border-emerald-300 pb-2">Diagnóstico Oficial</h4>
+                            <div>
+                                <strong>Sim, a máscara /27 é a ESCOLHA PERFEITA! <i class="fas fa-star text-yellow-500 ml-1"></i></strong>
+                            </div>
+                            <div>
+                                <strong>A Prova Matemática:</strong><br>
+                                1. O IP IPv4 tem 32 bits no total. Se a máscara é /27, sobram <strong>5 bits</strong> para hosts (32 - 27 = 5).<br>
+                                2. Aplicando a fórmula: <span class="math-font font-bold">2<sup class="text-xs">5</sup> - 2</span> &rarr; 32 - 2 = <strong>30 hosts válidos</strong>.<br>
+                            </div>
+                            <div>
+                                <strong>Conclusão da Arquitetura:</strong> Como o setor de RH precisa de 27 IPs (25 PCs + 1 Impressora + 1 Roteador) e a rede /27 entrega 30 IPs úteis, o tamanho está exato, sem faltar IP e com mínimo desperdício (sobram apenas 3 IPs para expansão futura).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 text-center mt-12">
+        <p class="text-gray-400 text-sm">&copy; Aula Interativa de Redes de Computadores - Criado para fins educacionais.</p>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Check quiz answers
+        function checkAnswer(buttonElement, isCorrect, explanation = '') {
+            const container = buttonElement.closest('.quiz-question');
+            const buttons = container.querySelectorAll('button');
+            const feedback = container.querySelector('.feedback-div');
+            
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-emerald-50');
+                btn.classList.add('cursor-not-allowed', 'opacity-50');
+            });
+
+            buttonElement.classList.remove('opacity-50');
+            if (isCorrect) {
+                buttonElement.classList.add('correct-answer', 'font-bold');
+                feedback.innerHTML = `<strong><i class="fas fa-check-circle text-green-600 mr-2"></i> Correto!</strong> ${explanation}`;
+                feedback.classList.add('bg-green-50', 'text-green-800', 'border', 'border-green-200', 'block');
+                feedback.classList.remove('hidden');
+            } else {
+                buttonElement.classList.add('wrong-answer', 'font-bold');
+                
+                buttons.forEach(btn => {
+                    if(btn.getAttribute('onclick').includes('true')) {
+                       btn.classList.remove('opacity-50');
+                       btn.classList.add('border-green-500', 'border-2');
+                    }
+                });
+
+                feedback.innerHTML = `<strong><i class="fas fa-times-circle text-red-600 mr-2"></i> Incorreto.</strong> Reveja o conceito na seção acima.`;
+                feedback.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200', 'block');
+                feedback.classList.remove('hidden');
+            }
+        }
+
+        // Toggle Challenge Solution
+        function toggleSolution() {
+            const panel = document.getElementById('solution-panel');
+            const btn = document.getElementById('btn-solution');
+            
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+                panel.classList.add('fade-in');
+                btn.innerHTML = 'Ocultar Análise <i class="fas fa-chevron-up ml-2"></i>';
+                btn.classList.replace('bg-teal-600', 'bg-gray-500');
+                btn.classList.replace('hover:bg-teal-700', 'hover:bg-gray-600');
+            } else {
+                panel.classList.add('hidden');
+                panel.classList.remove('fade-in');
+                btn.innerHTML = 'Ver Análise do Engenheiro <i class="fas fa-chevron-down ml-2"></i>';
+                btn.classList.replace('bg-gray-500', 'bg-teal-600');
+                btn.classList.replace('hover:bg-gray-600', 'hover:bg-teal-700');
+            }
+        }
+    </script>
+</body>
+</html>
